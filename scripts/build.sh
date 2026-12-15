@@ -25,7 +25,6 @@ ln -sf "$REPO.db.tar.zst" "$OUT/$REPO.db"
 [[ -f $OUT/$REPO.db.tar.zst.sig ]] && ln -sf "$REPO.db.tar.zst.sig" "$OUT/$REPO.db.sig"
 [[ -f $OUT/$REPO.files.tar.zst ]] && ln -sf "$REPO.files.tar.zst" "$OUT/$REPO.files"
 [[ -f $OUT/$REPO.files.tar.zst.sig ]] && ln -sf "$REPO.files.tar.zst.sig" "$OUT/$REPO.files.sig"
-sudo mkdir -p "$CHROOT" && sudo mkarchroot -C /etc/pacman.conf -M /etc/makepkg.conf "$CHROOT/root" base-devel
 
 target="${1:-}"
 target="${target#packages/}"
@@ -77,6 +76,7 @@ for dir in "${targets[@]}"; do   # ponytail: alphabetical; order deps by naming 
   ((need)) || { echo "==> $dir ${head_sha:-$ver} up to date"; continue; }
 
   echo "==> building $dir ($ver)"   # -git packages report a static pkgver here and so rebuild every run
+  [[ -d "$CHROOT/root" ]] || { sudo mkdir -p "$CHROOT" && sudo mkarchroot -C /etc/pacman.conf -M /etc/makepkg.conf "$CHROOT/root" base-devel; }
   tmp=$(mktemp -d)
   # one broken package must not block the others or the publish; failures are reported and exit 1 at the end
   # (whole chain under `if !` because errexit is off for a tested command)
