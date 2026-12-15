@@ -20,8 +20,10 @@ source=(
     "${pkgbase%*-git}::git+https://github.com/OpenBangla/OpenBangla-Keyboard#branch=develop"
     "riti::git+https://github.com/OpenBangla/riti"
     "corrosion-rs::git+https://github.com/corrosion-rs/corrosion"
+    "khipro-m17n::git+https://github.com/rank-coder/khipro-m17n"
 )
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP'
             'SKIP')
 pkgver()
@@ -40,6 +42,9 @@ prepare() {
     git config submodule."src/engine/riti".url "$srcdir/riti"
     git config submodule."corrosion-rs".url "$srcdir/corrosion-rs"
     git -c protocol.file.allow=always submodule update
+    git -C src/engine/riti submodule init
+    git -C src/engine/riti config submodule."data/khipro-classic".url "$srcdir/khipro-m17n"
+    git -C src/engine/riti -c protocol.file.allow=always submodule update
 }
 
 build() {

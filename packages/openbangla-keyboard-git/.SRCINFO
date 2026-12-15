@@ -17,6 +17,8 @@ pkgbase = openbangla-keyboard-git
 	source = openbangla-keyboard::git+https://github.com/OpenBangla/OpenBangla-Keyboard#branch=develop
 	source = riti::git+https://github.com/OpenBangla/riti
 	source = corrosion-rs::git+https://github.com/corrosion-rs/corrosion
+	source = khipro-m17n::git+https://github.com/rank-coder/khipro-m17n
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
