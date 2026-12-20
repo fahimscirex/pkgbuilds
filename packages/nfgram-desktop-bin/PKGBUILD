@@ -3,10 +3,10 @@
 # Contributor: KspLite <ksplite@outlook.com>
 
 pkgname=nfgram-desktop-bin
-pkgver=7.5.3.r50131304983
+pkgver=7.5.3.r50572832095
 pkgrel=1
-_run_id=50131304983
-_commit=9d4be82c011309c5f060aa281bd9409748745ad0
+_run_id=50572832095
+_commit=480a36370112c7476c535783f95067a3d5711e35
 pkgdesc="A third-party Telegram client based on 64Gram and Telegram Desktop - binary version"
 arch=('x86_64')
 url="https://github.com/frknkrc44/NFGram"
